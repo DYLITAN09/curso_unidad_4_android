@@ -1,0 +1,133 @@
+Unidad 4: Navegación y arquitectura
+--------Apuntes-Ruta de aprendizaje 1: Componentes de la arquitectura--------
+
+Durante su vida útil, una actividad pasa por varios estados y, a veces, regresa a ellos. Esta transición entre estados se conoce como ciclo de vida de la actividad.
+
+En Android, una actividad es el punto de entrada para interactuar con el usuario.
+
+En el pasado, una actividad mostraba una pantalla en una app. Con las prácticas recomendadas actuales, una actividad puede mostrar varias pantallas, intercambiándolas según sea necesario.
+
+El ciclo de vida de la actividad se extiende desde la creación de la actividad hasta su destrucción, cuando el sistema recupera los recursos de esa actividad. A medida que un usuario navega dentro de una actividad y fuera de ella, cada actividad pasa de un estado a otro en su ciclo de vida.
+
+Hay tres aspectos importantes de la instrucción Log:
+
+La prioridad del mensaje de registro, es decir, cuán importante es el mensaje. En este caso, Log.v() registra mensajes detallados. El método Log.d() escribe un mensaje de depuración. Otros métodos de la clase Log incluyen Log.i() para mensajes informativos, Log.w() para advertencias y Log.e() para mensajes de error.
+La etiqueta tag del registro (el primer parámetro), en este caso, "MainActivity". La etiqueta es una cadena que te permite encontrar con mayor facilidad los mensajes de registro en Logcat. La etiqueta suele ser el nombre de la clase.
+El mensaje de registro real, llamado msg, (el segundo parámetro), que es una cadena corta. En este caso, es "onCreate Called".
+
+Se llama al método de ciclo de vida de onStart() justo después de onCreate(). Una vez que se ejecute onStart(), tu actividad se visualizará en la pantalla. A diferencia de lo que ocurre con onCreate(), que se llama solo una vez para inicializar tu actividad, el sistema puede llamar a onStart() muchas veces durante el ciclo de vida de tu actividad.
+
+onCreate(), cuando el sistema crea la app.
+onStart(), que hace que la app sea visible en la pantalla, aunque el usuario aún no puede interactuar con ella.
+onResume(), que lleva la app al primer plano y permite que el usuario ahora interactúe con ella.
+
+El SO Android podría cerrar tu actividad si el código llama manualmente al método finish() de la actividad o si el usuario fuerza el cierre de la app.
+
+onCreate() y onDestroy(), que este codelab enseña más adelante, solo se los llama una vez durante el ciclo de vida de una única instancia de actividad: onCreate() para inicializar la app por primera vez y onDestroy() para anular, cerrar o destruir objetos que la actividad pueda haber estado utilizando, de modo que no continúen usando recursos, como la memoria.
+
+Cuando tu actividad ya no está visible en la pantalla, se habla de que se colocó la actividad en segundo plano. (Lo contrario de esto es cuando la actividad está en primer plano o en pantalla).
+Cuando el usuario regresa a tu app, se reinicia la misma actividad y la app vuelve a estar visible. Esta parte del ciclo de vida se denomina ciclo de vida visible de la app.
+
+Cuando se llama a onPause(), la app ya no tiene foco. Después de onStop(), la app deja de estar visible en la pantalla. Aunque la actividad se detuvo, el objeto Activity todavía está en la memoria, en segundo plano. El SO Android no destruyó la actividad. El usuario podría regresar a la app, por lo que Android conserva los recursos de la actividad.
+
+Ya vimos que, cuando se inicia una app y se llama a onStart(), la app se hace visible en la pantalla. Cuando se llama a onResume(), la app atrae el foco del usuario, es decir, el usuario puede interactuar con ella. La parte del ciclo de vida en la que la app se muestra en pantalla y tiene la atención del usuario se denomina ciclo de vida en primer plano.
+
+
+La diferencia entre enfoque y visibilidad es importante. Una actividad puede ser parcialmente visible en la pantalla, pero no tener la atención del usuario.
+
+
+Cualquier código que se ejecute en onPause() bloquea otras cosas, por lo que debes mantener un código liviano en onPause()
+
+Un cambio de configuración ocurre cuando cambia el estado del dispositivo de manera tan radical que la forma más simple de que el sistema resuelva el cambio es cerrar y volver a crear la actividad por completo. 
+
+Usa la función rememberSaveable a fin de guardar los valores que necesitarás si el SO Android destruye y vuelve a crear la actividad.
+
+Para guardar valores durante las recomposiciones, debes usar remember. Usa rememberSaveable para guardar valores durante las recomposiciones Y los cambios de configuración.
+
+La arquitectura de una app proporciona lineamientos para ayudarte a asignar las responsabilidades de la app entre las clases. Una arquitectura de app bien diseñada te ayuda a escalar tu app y a extenderla con funciones adicionales. La arquitectura también puede simplificar la colaboración en equipo.
+
+
+Teniendo en cuenta los principios de arquitectura comunes que se mencionaron en la sección anterior, cada app debe tener al menos dos capas:
+
+Capa de la IU: Es una capa que muestra los datos de app en la pantalla, pero que es independiente de los datos.
+Capa de datos: Es una capa que almacena, recupera y expone los datos de app.
+
+, la capa de dominio depende de las clases de capa de datos.
+
+
+La capa de la IU consta de los siguientes componentes:
+
+Elementos de la IU: Son los componentes que renderizan los datos en la pantalla. Estos elementos se compilan con Jetpack Compose.
+Contenedores de estado: Son los componentes que contienen los datos, los exponen a la IU y controlan la lógica de la app. Un ejemplo de contenedor de estado es ViewModel.
+
+Estado de la IU
+La IU es lo que ve el usuario, y el estado de la IU es lo que la app indica que este debería ver. La IU es la representación visual del estado de la IU. 
+
+En Compose, la única forma de actualizar la IU es cambiando el estado de la app. 
+
+Un flujo de datos unidireccional (UDF) es un patrón de diseño en el que el estado circula hacia abajo y los eventos hacia arriba. Si sigues el flujo unidireccional de datos, podrás separar los elementos de componibilidad que muestran el estado de la IU respecto de las partes de la app que almacenan y cambian el estado.
+
+El bucle de actualización de la IU de una app que usa un flujo unidireccional de datos se ve de la siguiente manera:
+
+Evento: Parte de la IU genera un evento y lo pasa hacia arriba, como un clic en un botón que se pasa al ViewModel para que lo procese, o un evento que se pasa desde otras capas de tu app, como una indicación de que caducó la sesión del usuario.
+Estado de actualización: Un controlador de evento puede cambiar el estado.
+Estado de visualización: El contenedor de estado hace circular el estado hacia abajo, y la IU lo muestra.
+
+
+El uso del patrón de flujo unidireccional de datos para la arquitectura de la app implica lo siguiente:
+
+El componente ViewModel contiene y expone el estado que consume la IU.
+El estado de la IU son los datos de la aplicación que transforma ViewModel.
+La IU notifica al ViewModel los eventos de usuario.
+El ViewModel controla las acciones del usuario y actualiza el estado.
+El estado actualizado se envía a la IU para su renderización.
+Este proceso se repite para cualquier evento que cause una mutación del estado.
+
+Nota sobre el método copy(): Usa la función copy() para copiar un objeto, lo que te permite modificar algunas de sus propiedades sin modificar el resto.
+
+Android ofrece diferentes tipos de diálogos:
+
+Contenedor
+Ícono (opcional)
+Título (opcional)
+Texto complementario
+Divisor (opcional)
+Acciones
+
+
+Lista de materiales (BoM) de Compose
+La BoM de Compose es la forma recomendada de administrar las versiones de la biblioteca de Compose. Especifica solo la versión de la BoM, y esta te permitirá administrar todas las versiones de tu biblioteca de Compose.
+
+
+Una buena estrategia de prueba consiste en tener en cuenta diferentes rutas y límites de tu código. En un nivel muy básico, puedes categorizar las pruebas en tres situaciones: ruta de éxito, ruta de error y caso límite.
+
+Ruta de éxito: Las pruebas de la ruta de éxito, también conocidas como pruebas de ruta viables, se enfocan en probar la funcionalidad de un flujo positivo. Un flujo positivo es aquel que no tiene condiciones de excepción o de error. En comparación con las situaciones de ruta de error y caso límite, resulta fácil crear una lista exhaustiva de situaciones para rutas de éxito, ya que se enfocan en el comportamiento previsto para tu app.
+Un ejemplo de una ruta de éxito en la app de Unscramble es la actualización correcta de la puntuación, la cantidad de palabras y la palabra desordenada cuando el usuario ingresa una palabra correcta y hace clic en el botón Submit.
+
+Ruta de error: Las pruebas de la ruta de error se enfocan en evaluar la funcionalidad de un flujo negativo, es decir, verificar cómo responde la app ante condiciones de error o entradas del usuario no válidas. Es bastante difícil determinar todos los flujos de errores posibles porque existen muchos resultados alternativos cuando no se logra el comportamiento previsto.
+Un consejo general consiste en enumerar todas las rutas de error posibles, escribir pruebas para ellas y actualizar tus pruebas de unidades a medida que descubres diferentes situaciones.
+
+Un ejemplo de una ruta de error en la app de Unscramble se da cuando el usuario ingresa una palabra incorrecta y hace clic en el botón Submit, lo que hace que aparezca un mensaje de error y que la puntuación y la cantidad de palabras no se actualicen.
+
+Caso límite: Un caso límite se enfoca en probar condiciones límite en una app. En la app de Unscramble, un límite consiste en verificar el estado de la IU cuando la app se carga y después de que el usuario prueba con una cantidad máxima de palabras.
+
+Cómo crear pruebas
+Por lo general, una buena prueba de unidades tiene las siguientes cuatro propiedades:
+
+Enfoque: Debe enfocarse en probar una unidad, como un fragmento de código. Este fragmento suele ser una clase o un método. La prueba debe ser limitada y enfocarse en validar la precisión de los fragmentos de código individuales, en lugar de varios fragmentos al mismo tiempo.
+Comprensible: El código debe ser simple y fácil de entender. A simple vista, un desarrollador debe poder comprender de inmediato la intención detrás de la prueba.
+Determinista: La ejecución de la prueba debe pasar o fracasar de manera constante. Se debería generar el mismo resultado siempre que ejecutes las pruebas sin hacer cambios en el código, independientemente de la cantidad de veces que las ejecutes. La prueba no debe ser inestable; es decir, no debe fracasar en una instancia y pasar en otra si no se modificó el código.
+Independiente: La prueba se ejecuta de forma aislada y no requiere que una persona la configure ni interactúe con ella.
+
+La cobertura de código resulta esencial para determinar si estás probando de forma adecuada las clases, los métodos y las líneas de código que forman parte de tu app.
+
+Android Studio proporciona una herramienta de cobertura de prueba para las pruebas de unidades locales de modo tal que puedas realizar un seguimiento del porcentaje y las áreas del código de tu app que abarcaron las pruebas de tu unidad.
+
+Sin embargo, una cobertura baja significa que grandes partes de tu código quedaron totalmente sin probarse. Usa la cobertura de código como una herramienta para encontrar las partes de código que tus pruebas no hayan ejecutado, en lugar de considerarla una herramienta para medir la calidad de tu código.
+
+Usa la configuración testImplementation para indicar que las dependencias se aplican al código fuente de prueba local y no al código de la aplicación.
+Intenta categorizar las pruebas en tres situaciones: ruta de éxito, ruta de error y caso límite.
+Una buena prueba de unidades tiene al menos cuatro características: son enfocadas, comprensibles, determinísticas e independientes.
+Los métodos de prueba se ejecutan de forma aislada para evitar efectos secundarios inesperados del estado de instancia de la prueba mutable.
+De forma predeterminada, antes de que se ejecute cada método de prueba, JUnit crea una nueva instancia de la clase de prueba.
+La cobertura de código resulta esencial para determinar si probaste de forma adecuada las clases, los métodos y las líneas de código que forman parte de tu app.
