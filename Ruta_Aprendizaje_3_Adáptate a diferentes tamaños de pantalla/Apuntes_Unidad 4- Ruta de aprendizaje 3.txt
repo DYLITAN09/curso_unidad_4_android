@@ -1,0 +1,18 @@
+Unidad 4: Navegación y arquitectura
+--------Apuntes-Ruta de aprendizaje 3: Adáptate a diferentes tamaños de pantalla--------
+
+Cómo cambiar de pantalla con cambios de estado
+En Compose, las pantallas se recomponen cuando se produce un cambio de estado. Puedes cambiar las pantallas mediante condicionales simples para responder a los cambios de estado.
+
+Usarás condicionales a fin de mostrar el contenido de la pantalla principal cuando el usuario esté en ella y la de detalles cuando el usuario no lo esté.
+
+
+Una ventaja de usar el elemento de componibilidad NavHost para cambiar de pantalla es que las instrucciones de las pantallas anteriores se guardan en la pila de actividades. Estas pantallas guardadas permiten que el botón Atrás del sistema navegue fácilmente a la pantalla anterior cuando se lo invoca. Dado que la app de Reply no usa un NavHost, debes agregar el código para controlar el botón Atrás de forma manual.
+
+Nota: El modo Retrato es la orientación principal para teléfonos, pero el modo horizontal es la principal para tablets. Cuando diseñas contenido adaptable, el tamaño relevante de la pantalla se ve afectado por el tamaño actual de la ventana y la orientación del dispositivo, no solo por el tamaño de este último.
+
+Para crear una app adaptable, necesitas que el diseño cambie en función del tamaño de la pantalla. El punto de medición en el que cambia un diseño se conoce como punto de interrupción. 
+
+El riel de navegación es otro componente de navegación de Material Design que permite acceder a opciones de navegación compactas para destinos principales desde un lado de la app.
+
+Del mismo modo, Material Design crea un panel lateral de navegación persistente/permanente como otra opción a los efectos de proporcionar acceso ergonómico a pantallas más grandes.

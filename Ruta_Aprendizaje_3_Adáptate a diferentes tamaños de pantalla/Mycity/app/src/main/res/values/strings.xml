@@ -1,0 +1,87 @@
+<resources>
+    <string name="state_name">Bogotá</string>
+    <string name="recommendations_text">Recomendaciones</string>
+    <string name="recommended_place">Recomendado</string>
+
+    <string name="back_button">Atras</string>
+
+    <string name="app_name">Mi Bogota</string>
+    <string name="coffee_shops">Lugares Turísticos</string>
+    <string name="restaurants">Eventos Culturales</string>
+    <string name="kid_places">Noticias</string>
+    <string name="parks">Parques</string>
+    <string name="shopping_centers">Centros comerciales</string>
+
+    <string name="categories_text">Categorias</string>
+
+    <!-- Coffee Shops -->
+    <string name="coffe_shop_title_1">Monserrate</string>
+    <string name="coffe_shop_detail_1">
+        Un lugar acogedor con una gran de alimentos, a una altura considerable. Perfecto para relajarse y disfrutar de una buena vista.
+    </string>
+    <string name="coffe_shop_title_2">Museo del Oro</string>
+    <string name="coffe_shop_detail_2">
+        Uno de los museos mas visitados e importantes de Bogota, cuenta muchos apartados de la historia.
+    </string>
+    <string name="coffe_shop_title_3">Plaza de Bolivar</string>
+    <string name="coffe_shop_detail_3">
+        Un lugar de patrimonio cultural, con un transfondo importante
+    </string>
+
+    <!-- Restaurants -->
+    <string name="restaurant_title_1">Festival de Verano</string>
+    <string name="restaurant_detail_1">
+        Evento deportivo y cultural que celebra el verano en Bogotá.
+    </string>
+    <string name="restaurant_title_2">Feria del Libro</string>
+    <string name="restaurant_detail_2">
+        Encuentro literario más importante de la ciudad, con escritores y editoriales.
+    </string>
+    <string name="restaurant_title_3">Rock al Parque</string>
+    <string name="restaurant_detail_3">
+        Festival gratuito de rock y música alternativa más grande de Latinoamérica.
+    </string>
+
+    <!-- Kid-Friendly Places -->
+    <string name="kid_friendly_place_title_1">Transmilenio</string>
+    <string name="kid_friendly_place_detail_1">
+        Principal sistema de transporte masivo de Bogotá.
+    </string>
+    <string name="kid_friendly_place_title_2">Ciclovia</string>
+    <string name="kid_friendly_place_detail_2">
+        Espacios dominicales donde las vías se abren para ciclistas y peatones.
+    </string>
+    <string name="kid_friendly_place_title_3">Metro de Bogota</string>
+    <string name="kid_friendly_place_detail_3">
+        Proximamente......
+    </string>
+
+    <!-- Parks -->
+    <string name="park_title_1">Parque Simón Bolívar</string>
+    <string name="park_detail_1">
+        El parque urbano más grande de Bogotá, ideal para conciertos y actividades al aire libre.
+    </string>
+    <string name="park_title_2">Parque Nacional</string>
+    <string name="park_detail_2">
+        Histórico parque en el centro de la ciudad, rodeado de naturaleza y tradición.
+    </string>
+    <string name="park_title_3">Parque Jose Celestino Mutis</string>
+    <string name="park_detail_3">
+        Espacio natural dedicado a la recreación y la educación ambiental.
+    </string>
+
+    <!-- Shopping Centers -->
+    <string name="shopping_center_title_1">Centro Comercial Gran Estación</string>
+    <string name="shopping_center_detail_1">
+        Uno de los centros comerciales más grandes, con variedad de tiendas, cine y restaurantes.
+    </string>
+    <string name="shopping_center_title_2">Centro Comercial Andino</string>
+    <string name="shopping_center_detail_2">
+        Ubicado en la Zona Rosa, ofrece marcas exclusivas y una experiencia de lujo.
+    </string>
+    <string name="shopping_center_title_3">Centro Comercial Salitre Plaza</string>
+    <string name="shopping_center_detail_3">
+        Centro comercial familiar con múltiples opciones de entretenimiento y compras.
+    </string>
+
+</resources>
